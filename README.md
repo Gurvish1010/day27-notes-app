@@ -190,9 +190,10 @@ Production:
 
 1. Create a Supabase or Neon PostgreSQL project.
 2. Copy its connection string.
-3. Add that string to Render/Railway as `DATABASE_URL`.
-4. The backend deployment runs `npm run db:migrate:deploy`.
-5. Your hosted Express API now talks to the hosted database.
+3. Add the pooled string to Render/Railway as `DATABASE_URL`.
+4. Add the direct string to Render/Railway as `DIRECT_URL`.
+5. The backend deployment runs `npm run db:migrate:deploy`.
+6. Your hosted Express API now talks to the hosted database.
 
 ## Manual Steps You Must Perform
 
@@ -261,6 +262,7 @@ npm start
 
 ```text
 DATABASE_URL=your Supabase/Neon connection string
+DIRECT_URL=your Supabase/Neon direct connection string
 FRONTEND_URL=https://your-vercel-app.vercel.app
 NODE_ENV=production
 ```
