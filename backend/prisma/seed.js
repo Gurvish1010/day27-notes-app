@@ -2,17 +2,20 @@
  * Seeds the database with beginner-friendly sample users, categories, and notes.
  * Day 27 concepts demonstrated: repeatable database setup for local machines,
  * review apps, and production Postgres providers like Supabase or Neon.
+ * The script only inserts starter data when the database is empty, so it is
+ * safe to run during a Render deploy.
  */
 import { PrismaClient } from "@prisma/client";
 
 const prisma = new PrismaClient();
 
 async function main() {
-  // CONCEPT: Prisma Client - deleteMany resets tables before inserting fresh seed data.
-  await prisma.noteCategory.deleteMany();
-  await prisma.note.deleteMany();
-  await prisma.category.deleteMany();
-  await prisma.user.deleteMany();
+  const existingUsers = await prisma.user.count();
+
+  if (existingUsers > 0) {
+    console.log("Seed skipped. Database already has users.");
+    return;
+  }
 
   // CONCEPT: CRUD with Prisma - createMany inserts multiple rows in one query.
   await prisma.category.createMany({

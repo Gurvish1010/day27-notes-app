@@ -249,7 +249,7 @@ Recommended beginner path:
 3. Build command:
 
 ```bash
-npm install && npm run db:generate && npm run db:migrate:deploy
+npm install && npm run db:generate && npm run db:migrate:deploy && npm run db:seed
 ```
 
 4. Start command:
@@ -314,6 +314,16 @@ git push -u origin feature/pipeline-check
 ```
 
 Open a PR. Confirm GitHub Actions passes. Merge to `main`. Vercel and Render/Railway should auto-deploy from `main`.
+
+## Production Seed Data
+
+Render should run this build command so Supabase gets starter users, categories, and notes:
+
+```bash
+npm install && npm run db:generate && npm run db:migrate:deploy && npm run db:seed
+```
+
+The seed script checks whether users already exist. If the database has users, it exits without deleting or duplicating data.
 
 ## Live Demo Link
 
