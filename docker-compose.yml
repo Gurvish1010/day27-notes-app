@@ -1,0 +1,19 @@
+# This file starts a local PostgreSQL database for the Day 27 notes app.
+# CONCEPT: Production database setup - Docker mimics the Supabase/Neon Postgres
+# database you will use after deployment.
+services:
+  postgres:
+    image: postgres:16-alpine
+    container_name: day27_notes_postgres
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: notes_user
+      POSTGRES_PASSWORD: notes_password
+      POSTGRES_DB: notes_app
+    ports:
+      - "5432:5432"
+    volumes:
+      - day27_notes_data:/var/lib/postgresql/data
+
+volumes:
+  day27_notes_data:

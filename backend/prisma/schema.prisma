@@ -1,0 +1,59 @@
+// This Prisma schema defines the relational database structure for Day 27.
+// CONCEPT: Production database setup - Prisma maps the same models to local
+// Docker PostgreSQL and hosted Supabase/Neon PostgreSQL.
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+// CONCEPT: Relational model - one user can own many notes.
+model User {
+  id        String   @id @default(uuid())
+  name      String
+  email     String   @unique
+  notes     Note[]
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+
+// CONCEPT: Relational model - each note belongs to one user.
+model Note {
+  id          String         @id @default(uuid())
+  title       String
+  content     String
+  isPinned    Boolean        @default(false)
+  userId      String
+  user        User           @relation(fields: [userId], references: [id], onDelete: Cascade)
+  categories  NoteCategory[]
+  createdAt   DateTime       @default(now())
+  updatedAt   DateTime       @updatedAt
+
+  @@index([userId])
+  @@index([createdAt])
+}
+
+// CONCEPT: Relational model - categories are reusable labels for notes.
+model Category {
+  id        String         @id @default(uuid())
+  name      String         @unique
+  color     String
+  notes     NoteCategory[]
+  createdAt DateTime       @default(now())
+  updatedAt DateTime       @updatedAt
+}
+
+// CONCEPT: Many-to-many join table - connects notes and categories explicitly.
+model NoteCategory {
+  noteId     String
+  categoryId String
+  note       Note     @relation(fields: [noteId], references: [id], onDelete: Cascade)
+  category   Category @relation(fields: [categoryId], references: [id], onDelete: Cascade)
+
+  @@id([noteId, categoryId])
+  @@index([categoryId])
+}

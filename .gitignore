@@ -1,0 +1,23 @@
+# Day 27 Git ignore rules.
+# CONCEPT: Git workflow - generated files and secrets should not be pushed to GitHub.
+
+node_modules/
+dist/
+coverage/
+.env
+.env.*
+!.env.example
+
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+*.log
+*.err
+vite.log
+vite.err.log
+
+.DS_Store
+Thumbs.db
+
+.vercel/
+.railway/

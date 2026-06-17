@@ -1,0 +1,33 @@
+{
+  "name": "day27-deploy-full-stack-notes",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Day 27 full-stack notes app with CI/CD, deployment configs, and production database setup.",
+  "type": "module",
+  "workspaces": [
+    "backend",
+    "frontend"
+  ],
+  "scripts": {
+    "dev": "concurrently \"npm --workspace backend run dev\" \"npm --workspace frontend run dev\"",
+    "build": "npm --workspace frontend run build",
+    "lint": "eslint backend frontend",
+    "test": "npm --workspace backend run test && npm --workspace frontend run test",
+    "ci": "npm run lint && npm run test && npm run build",
+    "db:up": "docker compose up -d",
+    "db:down": "docker compose down",
+    "db:generate": "npm --workspace backend run db:generate",
+    "db:migrate:dev": "npm --workspace backend run db:migrate:dev",
+    "db:migrate:deploy": "npm --workspace backend run db:migrate:deploy",
+    "db:seed": "npm --workspace backend run db:seed"
+  },
+  "devDependencies": {
+    "@eslint/js": "^9.29.0",
+    "concurrently": "^9.1.2",
+    "eslint": "^9.29.0",
+    "eslint-plugin-react": "^7.37.5",
+    "eslint-plugin-react-hooks": "^5.2.0",
+    "eslint-plugin-react-refresh": "^0.4.20",
+    "globals": "^16.2.0"
+  }
+}
